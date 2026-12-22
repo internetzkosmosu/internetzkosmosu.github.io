@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkulator kosztów Starlinka 2026/2027. Ile kosztuje Starlink na rok</title>
+<meta name="description" content="Policz, ile kosztuje Starlink w Polsce. Abonament, wysyłka, uchwyt, montaż i bonus 190 zł z polecenia. Wynik na start, miesięcznie i za pierwszy rok, ceny ze starlink.com.">
+<link rel="canonical" href="https://internetzkosmosu.github.io/">
+<meta property="og:title" content="Kalkulator kosztów Starlinka">
+<meta property="og:description" content="Ile kosztuje Starlink na start, miesięcznie i przez pierwszy rok. Ceny brutto ze starlink.com.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://internetzkosmosu.github.io/">
+<style>
+:root{--tlo:#0b1020;--karta:#141a2e;--tekst:#e8ecf6;--szary:#9aa4bf;--akcent:#5b9cff;--linia:#26304d}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--tlo);color:var(--tekst);line-height:1.6}
+main{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 12px}
+h2{font-size:1.3rem;margin:40px 0 12px}
+p{margin:0 0 14px}
+a{color:var(--akcent)}
+.karta{background:var(--karta);border:1px solid var(--linia);border-radius:12px;padding:20px;margin:20px 0}
+label{display:block;margin:10px 0}
+select{width:100%;padding:10px;border-radius:8px;border:1px solid var(--linia);background:#0f1426;color:var(--tekst);font-size:1rem}
+input[type=checkbox]{transform:scale(1.2);margin-right:8px}
+.wyniki{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.wynik{background:#0f1426;border:1px solid var(--linia);border-radius:10px;padding:14px}
+.wynik b{display:block;font-size:1.6rem}
+.wynik span{color:var(--szary);font-size:.9rem}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--linia)}
+td.kw{text-align:right;white-space:nowrap}
+.male{color:var(--szary);font-size:.9rem}
+footer{margin-top:48px;color:var(--szary);font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Kalkulator kosztów Starlinka</h1>
+<p>Starlink do domu kosztuje w Polsce od <span id="najtanszy"></span> zł miesięcznie. Sprzęt zamówiony na starlink.com jest w wynajmie, więc na start płacisz głównie za wysyłkę. Wybierz plan i dodatki, a kalkulator policzy koszt na start, miesięczny i za pierwszy rok.</p>
+
+<div class="karta">
+  <label>Plan
+    <select id="plan"></select>
+  </label>
+  <label><input type="checkbox" id="uchwyt">Uchwyt na dach lub ścianę (<span id="cUchwyt"></span> zł)</label>
+  <label><input type="checkbox" id="montaz">Profesjonalny montaż (<span id="cMontaz"></span> zł)</label>
+  <label><input type="checkbox" id="bonus">Zamawiam z linku polecającego (bonus <span id="cBonus"></span> zł po dwóch miesiącach)</label>
+  <div class="wyniki">
+    <div class="wynik"><span>Na start</span><b id="wStart"></b></div>
+    <div class="wynik"><span>Co miesiąc</span><b id="wMiesiac"></b></div>
+    <div class="wynik"><span>Pierwszy rok razem</span><b id="wRok"></b></div>
+    <div class="wynik"><span>Średnio miesięcznie w 1. roku</span><b id="wSrednio"></b></div>
+  </div>
+  <p class="male" style="margin-top:14px">Ceny brutto ze starlink.com, stan na <span id="stanNa"></span>. Promocje czasowe nie są wliczone. Aktualne obniżki opisuję w tekście <a href="https://internetzkosmosu.pl/starlink-promocja">Starlink promocja</a>.</p>
+</div>
+
+<h2>Cennik Starlinka w Polsce</h2>
+<table>
+  <thead><tr><th>Plan</th><th class="kw">Abonament</th><th>Co daje</th></tr></thead>
+  <tbody id="cennik"></tbody>
+</table>
+<p class="male">Plany 100 i 200 Mb/s są dostępne tylko w wybranych obszarach. Konfigurator na starlink.com pokazuje je po wpisaniu adresu. Pełny opis planów i moją fakturę za abonament znajdziesz w tekście <a href="https://internetzkosmosu.pl/starlink-cena">Starlink cena</a>.</p>
+
+<h2>Skąd biorą się koszty</h2>
+<p>Przy planach do domu antena i router są w wynajmie w ramach abonamentu. Sprzęt kosztuje więc 0 zł z góry, a po rezygnacji trzeba go odesłać. Obowiązkowa jest tylko opłata za wysyłkę.</p>
+<p>Uchwyt przydaje się przy montażu na dachu albo ścianie, bo w pudełku jest tylko podstawa do postawienia anteny na płaskim. Montaż przez instalatora jest opcjonalny. Sam montowałem antenę w około godzinę, opis krok po kroku jest w poradniku <a href="https://internetzkosmosu.pl/montaz-starlink">montaż Starlinka</a>.</p>
+<p>Plany W drodze działają inaczej. Sprzęt kupujesz na własność, a abonament można wstrzymać w trybie czuwania. Do kampera i na działkę to zwykle lepszy wybór niż plan do domu.</p>
+<p>Do rachunku dochodzi prąd. Antena pobiera u mnie około 20 kWh miesięcznie. Jak szybki jest Starlink na co dzień, pokazują <a href="https://internetzkosmosu.pl/pomiary">pomiary prędkości robione co godzinę</a>.</p>
+
+<footer>
+<p>Kalkulator przygotował autor bloga <a href="https://internetzkosmosu.pl">internetzkosmosu.pl</a>, który od stycznia 2026 korzysta ze Starlinka na wsi i publikuje pomiary łącza. Nie jest to strona Starlinka ani SpaceX. Kalkulator nie zbiera żadnych danych i nie używa plików cookie.</p>
+</footer>
+</main>
+<script>
+const D = {"stanNa": "2026-12-13", "plany": [{"nazwa": "W domu 100 Mb/s", "abonament": 135, "uwagi": "ograniczenie pobierania do 100 Mb/s, dostępny tylko w wybranych obszarach"}, {"nazwa": "W domu 200 Mb/s", "abonament": 190, "uwagi": "ograniczenie pobierania do 200 Mb/s, dostępny tylko w wybranych obszarach"}, {"nazwa": "W domu Max", "abonament": 265, "uwagi": "bez ograniczenia prędkości, najwyższy priorytet w sieci"}], "wDrodze": [{"nazwa": "W drodze, 100 GB", "abonament": 185, "uwagi": "100 GB z pełną prędkością, potem dane bez limitu, ale wolniejsze"}, {"nazwa": "W drodze, bez ograniczeń", "abonament": 460, "uwagi": "użycie w ruchu, tryb czuwania"}], "wysylka": 101, "uchwyt": 370, "montaz": 728, "miniX": 869, "bonus": 190};
+const zl = v => Math.round(v).toLocaleString('pl-PL') + ' zł';
+const $ = id => document.getElementById(id);
+const plany = [
+  ...D.plany.map(p => ({...p, typ: 'dom', sprzetStart: 0})),
+  ...D.wDrodze.map(p => ({...p, typ: 'drodze', sprzetStart: D.miniX}))
+];
+plany.forEach((p, i) => {
+  const o = document.createElement('option');
+  o.value = i; o.textContent = p.nazwa + ', ' + zl(p.abonament) + ' miesięcznie';
+  $('plan').appendChild(o);
+  const tr = document.createElement('tr');
+  tr.innerHTML = '<td>' + p.nazwa + '</td><td class="kw">' + zl(p.abonament) + '</td><td>' + p.uwagi + '</td>';
+  $('cennik').appendChild(tr);
+});
+$('najtanszy').textContent = Math.min(...D.plany.map(p => p.abonament));
+$('cUchwyt').textContent = D.uchwyt; $('cMontaz').textContent = D.montaz; $('cBonus').textContent = D.bonus;
+$('stanNa').textContent = D.stanNa.split('-').reverse().join('.');
+function licz() {
+  const p = plany[$('plan').value];
+  const start = p.sprzetStart + (p.typ === 'dom' ? D.wysylka : 0) + ($('uchwyt').checked ? D.uchwyt : 0) + ($('montaz').checked ? D.montaz : 0);
+  const rok = start + 12 * p.abonament - ($('bonus').checked ? D.bonus : 0);
+  $('wStart').textContent = zl(start);
+  $('wMiesiac').textContent = zl(p.abonament);
+  $('wRok').textContent = zl(rok);
+  $('wSrednio').textContent = zl(rok / 12);
+}
+['plan', 'uchwyt', 'montaz', 'bonus'].forEach(id => $(id).addEventListener('change', licz));
+licz();
+</script>
+</body>
+</html>
